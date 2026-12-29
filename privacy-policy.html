@@ -34,7 +34,7 @@
       line-height: 1.7;
     }
     main {
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -46,8 +46,8 @@
       font-size: 28px;
       line-height: 1.2;
     }
-    .updated {
-      margin: 0 0 28px;
+    .meta {
+      margin: 0 0 24px;
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 13px;
       color: var(--muted);
@@ -66,7 +66,10 @@
       padding-left: 20px;
     }
     li {
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    a {
+      color: var(--accent);
     }
     .summary {
       padding: 14px 16px;
@@ -74,47 +77,76 @@
       background: var(--bg);
       border-radius: 6px;
       margin-bottom: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 15px;
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>Privacy Policy for Tabard</h1>
-    <p class="updated">Effective date: December 29, 2026</p>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      <strong>App:</strong> Tabard (Tabard: EPUB &amp; Audio Reader)<br />
+      <strong>Developer:</strong> Nathan Woodger<br />
+      <strong>Contact:</strong> <a href="mailto:woodgern@gmail.com">woodgern@gmail.com</a><br />
+      <strong>Effective date:</strong> December 29, 2026
+    </p>
 
     <div class="summary">
-      <strong>Short version:</strong> Tabard does not collect, sell, or track your personal data. Your books, reading progress, and optional API keys stay on your device.
+      <strong>Summary:</strong> Tabard does not require an account and does not collect, sell, or share personal data on developer servers. Your books, reading progress, settings, diagnostic logs, and optional API keys stay strictly on your device.
     </div>
 
-    <h2>1. Data Stored on Your Device</h2>
-    <p>Tabard operates entirely on your device with no developer-run user accounts, analytics, or advertising SDKs. The following data is stored locally on your device so the app can function:</p>
+    <h2>1. Who We Are &amp; Scope</h2>
+    <p>This Privacy Policy explains how <strong>Tabard</strong>, developed and published by <strong>Nathan Woodger</strong>, handles information on Android and other supported platforms. Tabard has no user accounts, no developer backend servers, no advertisements, and no third-party analytics or crash-reporting SDKs.</p>
+
+    <h2>2. Data Stored Locally on Your Device</h2>
+    <p>Tabard stores the following data strictly in local storage on your device so the app can function:</p>
     <ul>
-      <li>EPUB books you import from your device folder or download from open libraries.</li>
-      <li>Reading progress, chapter positions, finished status, and display preferences.</li>
-      <li>Cached narration audio files (managed locally and clearable at any time in Voice Provider settings).</li>
-      <li>Optional third-party API keys or custom server URLs that you choose to enter.</li>
-      <li>Local diagnostic and debug logs used for troubleshooting; these stay strictly on your device and are never uploaded or shared.</li>
+      <li><strong>Books &amp; Covers:</strong> EPUB files you download from open libraries or open from a device folder you select, along with locally cached parsed book text and cover images.</li>
+      <li><strong>Reading State &amp; Preferences:</strong> Reading positions, chapter progress, finished status, voice profile choices, typography settings, and store-review prompt cooldown timestamps.</li>
+      <li><strong>Audio Cache:</strong> Locally cached speech audio chunks generated during playback (automatically capped at 500 MB using least-recently-used eviction and clearable anytime in settings).</li>
+      <li><strong>Optional API Keys &amp; Server URLs:</strong> Third-party voice provider API keys or custom server URLs that you voluntarily enter.</li>
+      <li><strong>Local Diagnostic Logs:</strong> Troubleshooting logs stored strictly on your device (with API keys automatically redacted). Diagnostic logs are never uploaded, transmitted, or shared by Tabard.</li>
     </ul>
 
-    <h2>2. Optional Third-Party Services</h2>
-    <p>Tabard only sends network requests when you explicitly use a network feature:</p>
+    <h2>3. Optional Third-Party Services &amp; AI Voice Providers</h2>
+    <p>Tabard only transmits data off your device when you explicitly choose to use a network feature. In those cases, requests go directly from your device to the third-party service you select:</p>
     <ul>
-      <li><strong>Voice Providers (Optional):</strong> If you choose Phone Voice, speech synthesis runs locally on your device. If you connect your own API key for Google Gemini, ElevenLabs, OpenAI, or a custom text-to-speech server, Tabard sends book text excerpts directly from your device to that provider to generate narration audio, and checks your credit balance when using ElevenLabs. Those requests are governed by the privacy policy of the provider you select.</li>
-      <li><strong>Open Libraries (Optional):</strong> When you browse or download books in the Discover tab (Project Gutenberg, Internet Archive, Unglue.it, or a custom OPDS catalog you add), Tabard requests catalog feeds and EPUB files directly from those services.</li>
-      <li><strong>Store Reviews (Optional):</strong> Tabard may occasionally invite you to rate the app using Google Play's or Apple's built-in review dialog. Tabard does not receive your rating or any account details from the store.</li>
+      <li><strong>Offline Phone Voice (Default):</strong> Uses your device's built-in text-to-speech engine locally. No book text is sent over the internet.</li>
+      <li><strong>Optional Cloud AI Voice Providers:</strong> If you voluntarily connect your own API key for a cloud voice provider, Tabard sends book text excerpts (and book title/author when casting a narrator voice) directly from your device to that provider to synthesize audio:
+        <ul>
+          <li><strong>Google Gemini API</strong> — governed by <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a> and Gemini API Terms.</li>
+          <li><strong>ElevenLabs API</strong> — receives text excerpts for speech synthesis and your API key to check available subscription credits via <code>/v1/user/subscription</code>; governed by <a href="https://elevenlabs.io/privacy-policy" rel="noopener noreferrer">ElevenLabs' Privacy Policy</a>.</li>
+          <li><strong>OpenAI API</strong> — governed by <a href="https://openai.com/policies/privacy-policy" rel="noopener noreferrer">OpenAI's Privacy Policy</a>.</li>
+          <li><strong>Custom OpenAI-Compatible Server</strong> — connects only to the server URL you enter, governed by whoever operates that server.</li>
+        </ul>
+      </li>
+      <li><strong>Open Book Catalogs (Discover Tab):</strong> When you browse, search, or download books in the Discover tab, Tabard sends catalog search queries and download requests directly to <a href="https://www.gutenberg.org/policy/privacy_policy.html" rel="noopener noreferrer">Project Gutenberg</a>, <a href="https://archive.org/about/terms.php" rel="noopener noreferrer">Internet Archive</a>, <a href="https://unglue.it/privacy/" rel="noopener noreferrer">Unglue.it</a>, or any custom OPDS catalog URL you manually add.</li>
+      <li><strong>In-App Store Reviews:</strong> Tabard may occasionally request Google Play's or Apple's native in-app review dialog after reading milestones. That dialog is operated directly by Google Play or Apple; Tabard never receives your rating, review content, or store account information.</li>
     </ul>
 
-    <h2>3. Storage Permissions</h2>
-    <p>If you choose to link a local Books folder, Tabard uses Android's system folder picker (Storage Access Framework) to read EPUB files in that folder and save downloaded books there. Tabard does not access unrelated files on your device.</p>
+    <h2>4. Device Permissions</h2>
+    <ul>
+      <li><strong>Folder Access (Storage Access Framework):</strong> Only requested if you choose to link a local Books folder. Tabard accesses only the specific folder you select to read your EPUB files and save downloaded books.</li>
+      <li><strong>Network Access:</strong> Used only when you browse/download from open catalogs or use an optional cloud/custom voice provider.</li>
+      <li><strong>Media Playback &amp; Notifications:</strong> Used to display lock-screen and notification playback controls and keep audio generation and playback running reliably while your screen is off.</li>
+    </ul>
 
-    <h2>4. Data Sharing &amp; Deletion</h2>
-    <p>Because Tabard does not collect data on developer servers, there is no server-side profile to delete. You can remove individual books, disconnect API keys, or clear cached audio inside the app at any time, or uninstall Tabard to remove all local app data.</p>
+    <h2>5. Data Retention, Security &amp; Deletion</h2>
+    <ul>
+      <li><strong>Retention:</strong> All app data remains strictly on your device until you delete it or uninstall Tabard. Audio cache files are automatically evicted once cached audio exceeds 500 MB.</li>
+      <li><strong>Security:</strong> Local app files and optional API keys are stored inside your operating system's private application storage sandbox. Network requests to built-in catalogs and cloud voice providers use encrypted HTTPS connections.</li>
+      <li><strong>No Accounts / Easy Deletion:</strong> Because Tabard has no user accounts and stores no data on developer servers, there is no remote account or server profile to delete. You can delete individual books (including cached audio and parsed data), disconnect any API key, or clear the audio cache directly inside the app at any time, or uninstall Tabard to remove all local app data permanently.</li>
+    </ul>
 
-    <h2>5. Children's Privacy</h2>
-    <p>Tabard is a general-audience reading and audiobook app and does not knowingly collect personal information from children.</p>
+    <h2>6. Children's Privacy</h2>
+    <p>Tabard is a general-audience reading and audiobook app not specifically directed to children under 13, and does not knowingly collect personal information from children.</p>
 
-    <h2>6. Changes &amp; Contact</h2>
-    <p>If this policy changes in a future update, the updated policy will be posted on this page with a new effective date. For questions, contact the developer at <a href="mailto:woodgern@gmail.com" style="color: var(--accent);">woodgern@gmail.com</a>.</p>
+    <h2>7. Changes to This Privacy Policy</h2>
+    <p>If Tabard's data practices change in a future update, this Privacy Policy will be updated at this permanent URL with a new effective date before or alongside the app update.</p>
+
+    <h2>8. Privacy Contact</h2>
+    <p>For privacy questions, inquiries, or requests regarding Tabard, contact developer <strong>Nathan Woodger</strong> at <a href="mailto:woodgern@gmail.com">woodgern@gmail.com</a>.</p>
   </main>
 </body>
 </html>
