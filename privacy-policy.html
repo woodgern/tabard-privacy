@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Tabard</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FAF4E6;
+      --card: #FFFDF8;
+      --text: #1A1714;
+      --muted: #5C5349;
+      --accent: #C0401E;
+      --border: #E5DBC7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #15120F;
+        --card: #1E1915;
+        --text: #F4EDE0;
+        --muted: #B3A798;
+        --accent: #D95A36;
+        --border: #332B24;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+    .updated {
+      margin: 0 0 28px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 28px 0 8px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    p, li {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      color: var(--text);
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .summary {
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg);
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for Tabard</h1>
+    <p class="updated">Effective date: December 29, 2026</p>
+
+    <div class="summary">
+      <strong>Short version:</strong> Tabard does not collect, sell, or track your personal data. Your books, reading progress, and optional API keys stay on your device.
+    </div>
+
+    <h2>1. Data Stored on Your Device</h2>
+    <p>Tabard operates entirely on your device with no developer-run user accounts, analytics, or advertising SDKs. The following data is stored locally on your device so the app can function:</p>
+    <ul>
+      <li>EPUB books you import from your device folder or download from open libraries.</li>
+      <li>Reading progress, chapter positions, finished status, and display preferences.</li>
+      <li>Cached narration audio files (managed locally and clearable at any time in Voice Provider settings).</li>
+      <li>Optional third-party API keys or custom server URLs that you choose to enter.</li>
+      <li>Local diagnostic and debug logs used for troubleshooting; these stay strictly on your device and are never uploaded or shared.</li>
+    </ul>
+
+    <h2>2. Optional Third-Party Services</h2>
+    <p>Tabard only sends network requests when you explicitly use a network feature:</p>
+    <ul>
+      <li><strong>Voice Providers (Optional):</strong> If you choose Phone Voice, speech synthesis runs locally on your device. If you connect your own API key for Google Gemini, ElevenLabs, OpenAI, or a custom text-to-speech server, Tabard sends book text excerpts directly from your device to that provider to generate narration audio, and checks your credit balance when using ElevenLabs. Those requests are governed by the privacy policy of the provider you select.</li>
+      <li><strong>Open Libraries (Optional):</strong> When you browse or download books in the Discover tab (Project Gutenberg, Internet Archive, Unglue.it, or a custom OPDS catalog you add), Tabard requests catalog feeds and EPUB files directly from those services.</li>
+      <li><strong>Store Reviews (Optional):</strong> Tabard may occasionally invite you to rate the app using Google Play's or Apple's built-in review dialog. Tabard does not receive your rating or any account details from the store.</li>
+    </ul>
+
+    <h2>3. Storage Permissions</h2>
+    <p>If you choose to link a local Books folder, Tabard uses Android's system folder picker (Storage Access Framework) to read EPUB files in that folder and save downloaded books there. Tabard does not access unrelated files on your device.</p>
+
+    <h2>4. Data Sharing &amp; Deletion</h2>
+    <p>Because Tabard does not collect data on developer servers, there is no server-side profile to delete. You can remove individual books, disconnect API keys, or clear cached audio inside the app at any time, or uninstall Tabard to remove all local app data.</p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>Tabard is a general-audience reading and audiobook app and does not knowingly collect personal information from children.</p>
+
+    <h2>6. Changes &amp; Contact</h2>
+    <p>If this policy changes in a future update, the updated policy will be posted on this page with a new effective date. For questions, contact the developer at <a href="mailto:woodgern@gmail.com" style="color: var(--accent);">woodgern@gmail.com</a>.</p>
+  </main>
+</body>
+</html>
