@@ -89,15 +89,15 @@
       <strong>App:</strong> Tabard (Tabard: EPUB &amp; Audio Reader)<br />
       <strong>Developer:</strong> Nathan Woodger<br />
       <strong>Contact:</strong> <a href="mailto:woodgern@gmail.com">woodgern@gmail.com</a><br />
-      <strong>Effective date:</strong> December 29, 2026
+      <strong>Effective date:</strong> December 30, 2026
     </p>
 
     <div class="summary">
-      <strong>Summary:</strong> Tabard does not require an account and does not collect, sell, or share personal data on developer servers. Your books, reading progress, settings, diagnostic logs, and optional API keys stay strictly on your device.
+      <strong>Summary:</strong> Tabard does not require an account and does not sell or share personal data. By default, your books, reading progress, settings, diagnostic logs, and optional API keys stay strictly on your device. If you voluntarily enable optional Kobo Sync, only reading-position metadata (book title, author, chapter/percent, timestamp) is synced via Google Cloud Firestore under your random sync key.
     </div>
 
     <h2>1. Who We Are &amp; Scope</h2>
-    <p>This Privacy Policy explains how <strong>Tabard</strong>, developed and published by <strong>Nathan Woodger</strong>, handles information on Android and other supported platforms. Tabard has no user accounts, no developer backend servers, no advertisements, and no third-party analytics or crash-reporting SDKs.</p>
+    <p>This Privacy Policy explains how <strong>Tabard</strong>, developed and published by <strong>Nathan Woodger</strong>, handles information on Android and other supported platforms. Tabard has no user accounts, no advertisements, and no third-party analytics or crash-reporting SDKs.</p>
 
     <h2>2. Data Stored Locally on Your Device</h2>
     <p>Tabard stores the following data strictly in local storage on your device so the app can function:</p>
@@ -122,6 +122,7 @@
         </ul>
       </li>
       <li><strong>Open Book Catalogs (Discover Tab):</strong> When you browse, search, or download books in the Discover tab, Tabard sends catalog search queries and download requests directly to <a href="https://www.gutenberg.org/policy/privacy_policy.html" rel="noopener noreferrer">Project Gutenberg</a>, <a href="https://archive.org/about/terms.php" rel="noopener noreferrer">Internet Archive</a>, <a href="https://unglue.it/privacy/" rel="noopener noreferrer">Unglue.it</a>, or any custom OPDS catalog URL you manually add.</li>
+      <li><strong>Optional Kobo Reading-Position Sync (Google Cloud Firestore):</strong> Disabled by default. If you voluntarily enable Kobo Sync in settings, Tabard sends and retrieves reading-position metadata (deterministic book ID, title, author, chapter/percentage progress, device label, and timestamp) over encrypted HTTPS to a Firebase Cloud Firestore database keyed only by your randomly generated sync key (no account, email, or book file contents are uploaded); governed by <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
       <li><strong>In-App Store Reviews:</strong> Tabard may occasionally request Google Play's or Apple's native in-app review dialog after reading milestones. That dialog is operated directly by Google Play or Apple; Tabard never receives your rating, review content, or store account information.</li>
     </ul>
 
